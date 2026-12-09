@@ -22,7 +22,6 @@ import sys
 import re
 import json
 import shutil
-import drizzlepac
 import subprocess
 import itertools
 import h5py
@@ -64,8 +63,6 @@ from bs4 import BeautifulSoup
 from urllib.parse import quote as urlencode
 from urllib.request import urlretrieve
 from urllib.parse import unquote, urlparse
-from mastquery import utils as mastutils
-from mastquery import query
 from astroquery.mast import Observations, MastMissions
 import plotly.express as px
 import gzip
@@ -87,24 +84,10 @@ from astropy.visualization import make_lupton_rgb, MinMaxInterval, ManualInterva
 from astropy.stats import sigma_clipped_stats
 from astropy.modeling.models import Sersic2D
 
-# grizli stuff
-import grizli
-from grizli import utils, multifit, fitting, prep, model, jwst_utils, grismconf
-from grizli.pipeline import auto_script
-from grizli.multifit import MultiBeam
-from grizli.aws import visit_processor
-from grizli.pipeline.auto_script import get_yml_parameters
-from grizli.utils import GTable, get_wcs_pscale, transform_wcs
-
-import datashader as dsh
-from datashader.mpl_ext import dsshow
-from datashader import transfer_functions as dstf
-
 from uncertainties import unumpy as unp
 from uncertainties import ufloat
 
 from PIL import Image
-import fitz
 
 import warnings
 warnings.filterwarnings("ignore")
@@ -117,11 +100,6 @@ from numpy.typing import ArrayLike
 from functools import partial
 import bagpipes
 
-#from pywwt.qt import WWTQtClient
-
-from NebulaBayes import NB_Model
-import NebulaBayes
-
 import matplotlib
 from mpl_toolkits.axes_grid1.axes_divider import make_axes_locatable
 from mpl_toolkits.axes_grid1.anchored_artists import AnchoredSizeBar
@@ -131,7 +109,6 @@ from matplotlib import colors as mplcolors
 from matplotlib import colormaps as mplcolormaps
 from matplotlib import cm as mpl_cm
 from matplotlib.backends.backend_pdf import PdfPages
-import mplcyberpunk
 import matplotlib.gridspec as gridspec
 import matplotlib.ticker as ticker
 from matplotlib.patches import ConnectionPatch, Polygon
@@ -142,19 +119,7 @@ import matplotlib.patheffects as path_effects
 import logging
 logging.getLogger('matplotlib').setLevel(logging.WARNING)
 
-import webbpsf
 from statsmodels.regression.linear_model import WLS
-
-import lenstronomy
-from lenstronomy.Data.psf import PSF
-from lenstronomy.LightModel.light_model import LightModel
-from lenstronomy.Util import util
-from lenstronomy.Util import image_util
-from lenstronomy.Data.imaging_data import ImageData
-from lenstronomy.ImSim.image_model import ImageModel
-from lenstronomy.LensModel.lens_model import LensModel
-from lenstronomy.ImSim.tracer_model import TracerModelSource
-from lenstronomy.Workflow.fitting_sequence import FittingSequence
 
 import emcee
 import corner
